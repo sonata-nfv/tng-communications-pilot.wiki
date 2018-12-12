@@ -63,7 +63,7 @@ pip3 install pymongo
 
 An environment variable with the MongoDB IP to communicate with the database.
 ```
-export DB_URI=$"IP"
+export DB_URI=IP
 echo $DB_URI
 ```
 
