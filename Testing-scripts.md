@@ -34,7 +34,7 @@ pip3 install requests
 - `python3 users.py remove_user <start_user> <stop_user> <service_URI>`
 	For example, the command `python3 users.py remove_user 1 3 5gtango.quobis.com` will remove 3 users (5gtango1, 5gtango2, 5gtango3) against the service deployed under the domain `5gtango.quobis.com`.
 
-# check-registered-users.py
+# check-provisioned-users.py
 Python script used to retrieve the number of registered users in the service. This script is included in VNF-WAC.
 
 ## Dependencies
@@ -68,6 +68,6 @@ echo $DB_URI
 ```
 
 ## Comands available
-- `python3 check-registered-users.py`
+- `python3 check-provisioned-users.py`
 	
 	This command will print in the console the number of registered users.
