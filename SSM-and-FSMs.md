@@ -20,6 +20,6 @@ Configures the Nginx inside the VNF-WAC, the QSS and the Sippo server. After thi
 
 Configures the Dispatcher so that it knows where the database is located and after that, it restarts the services.
 
-### MS
+### ms-fsm
 
 Configures Janus so that it knows where the Sippo server and the Dispatcher are located. Then, it restarts all the services.
