@@ -1,1 +1,0 @@
-This wiki page holds the relevant information about the Network Service and the function descriptors forming the Communications pilot.
