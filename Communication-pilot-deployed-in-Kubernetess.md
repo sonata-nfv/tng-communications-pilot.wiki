@@ -7,6 +7,8 @@ The VNF-MS runs two services (the SFU and the Audiomixer) which requires to open
 # Current approach
 ## Deployment and services 
 
+
+
 ## Use Configmap for configuration 
 
 # Integration with Sonata-NFV SP
