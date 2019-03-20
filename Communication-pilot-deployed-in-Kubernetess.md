@@ -11,12 +11,17 @@ Currently Quobis is including a single micro-service (container) per deployment 
 ### Web app service
 This service did not exist in the VNF approach as the web app was served by the VNF-RP. In this case we have a container with an Nginx and the web files.
 
+### Dispatcher service
+The Dispatcher service corresponds with the already defined VNF-DS. 
+
 ### BS (Backend Service) service
 This service is used in production as the MongoDB is typically deployed outside the cluster. We only adopt this configuration during initial stages when the DB is not ready or for small deployments. Having the MongoDB inside the Kubernetes cluster is very convenient here. The RabbitMQ service is typically deployed inside the cluster. 
 
-## Use Configmap for configuration 
+## Use Configmap for configuration
 
 # Integration with Sonata-NFV SP
+
+The exercise of migrating the existing NS and VNFs to Cloud NS and CNFs has been biased by the Kubernetes deployment Quobis is using in production. That's the reason why we did not do a direct match between VNFs and CNFs. In any case, the proposed approach makes more sense in terms of scalability. 
 
 ## General diagram
 
