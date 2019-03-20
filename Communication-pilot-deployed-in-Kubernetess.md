@@ -17,3 +17,5 @@ This service is used in production as the MongoDB is typically deployed outside 
 ## Use Configmap for configuration 
 
 # Integration with Sonata-NFV SP
+
+## General diagram
