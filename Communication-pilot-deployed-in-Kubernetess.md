@@ -8,8 +8,11 @@ The VNF-MS runs two services (the SFU and the Audiomixer) which requires to open
 ## Deployment and services 
 Currently Quobis is including a single micro-service (container) per deployment which results in a container per Pod. We did this in order to be able to scale out on a per service basis.  
 
+### Web app service
+This service did not exist in the VNF approach as the web app was served by the VNF-RP. In this case we have a container with an Nginx and the web files.
 
-
+### BS (Backend Service) service
+This service is used in production as the MongoDB is typically deployed outside the cluster. We only adopt this configuration during initial stages when the DB is not ready or for small deployments. Having the MongoDB inside the Kubernetes cluster is very convenient here. The RabbitMQ service is typically deployed inside the cluster. 
 
 ## Use Configmap for configuration 
 
