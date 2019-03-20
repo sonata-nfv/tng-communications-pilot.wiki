@@ -19,3 +19,5 @@ This service is used in production as the MongoDB is typically deployed outside 
 # Integration with Sonata-NFV SP
 
 ## General diagram
+
+![Comm pilot Kubernetes Deployment](https://github.com/sonata-nfv/tng-communications-pilot/blob/master/doc/5GTANGO-WP7-NS-Kubernetes.png)
