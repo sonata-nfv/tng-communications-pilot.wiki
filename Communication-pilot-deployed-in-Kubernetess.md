@@ -9,15 +9,16 @@ The VNF-MS runs two services (the SFU and the Audiomixer) which requires to open
 Currently Quobis is including a single micro-service (container) per deployment which results in a container per Pod. We did this in order to be able to scale out on a per service basis.  
 
 ### Web app service (VNF-RP)
-This service did not exist in the VNF approach as the web app was served by the VNF-RP. In this case we have a container with an Nginx and the web files. The VNF-RP itself does not make sense in Kubernetes since its functionality is covered by the ingress controller.
+This service did not exist in the VNF approach as the web app was served by the VNF-RP. This CNF will execute an NGINX server and will contain the web files (namely HTML, JS and CSS files). The VNF-RP itself does not make sense in Kubernetes since its functionality is covered by the ingress controller.
 
 ### Dispatcher service (VNF-DS)
 The Dispatcher service corresponds with the already defined VNF-DS. 
 
-### BS (Backend Service) service
+### BS (Backend Service) service (VNF-BS)
 This service is used in production as the MongoDB is typically deployed outside the cluster. We only adopt this configuration during initial stages when the DB is not ready or for small deployments. Having the MongoDB inside the Kubernetes cluster is very convenient here. The RabbitMQ service is typically deployed inside the cluster. 
 
-# VNF-WAC 
+# WAC and QSS service (VNF-WAC)
+This is the most complex 
 
 ## Use Configmap for configuration
 
