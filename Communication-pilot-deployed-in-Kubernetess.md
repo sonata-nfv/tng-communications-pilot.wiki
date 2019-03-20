@@ -6,6 +6,8 @@ The VNF-MS runs two services (the SFU and the Audiomixer) which requires to open
 
 # Current approach
 ## Deployment and services 
+Currently Quobis is including a single micro-service (container) per deployment which results in a container per Pod. We did this in order to be able to scale out on a per service basis.  
+
 
 
 
