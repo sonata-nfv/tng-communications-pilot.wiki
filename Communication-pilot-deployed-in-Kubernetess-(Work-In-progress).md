@@ -25,7 +25,7 @@ This is the most complex VNF. Actually inside this VNF we have 15 services runni
  - CNF-QSS which consists of 14 CDUs executing all the required _qss_ micro-services. In our production service each microservice is deployed in an individual Pod so that we can scale them out on a per service basis. However we consider it would be possible to scale them as a block as well. 
 
 ## Use Configmap for configuration
-Currently we are using volumes and configmaps to make the configuration files accessible to the different services. This is different from the approach decided in 5GTANGO based on environment variables. 
+Currently we are using volumes and [ConfigMap](https://kubernetes.io/docs/concepts/storage/volumes/#configmap)  to make the configuration files accessible to the different services. This is different from the approach decided in 5GTANGO based on environment variables. 
 
 For each configuration file a _volumeMounts_ is defined:
 
