@@ -29,23 +29,25 @@ Currently we are using volumes and configmaps to make the configuration files ac
 
 For each configuration file a _volumeMounts_ is defined:
 
-> volumeMounts:
->         - name: wac-config
->           mountPath: /wac/config/
->         - name: wac-config-cert
->           mountPath: /wac/config/cert
+```
+ volumeMounts:
+         - name: wac-config
+           mountPath: /wac/config/
+         - name: wac-config-cert
+           mountPath: /wac/config/cert
+```
 
 And then the volumes are defined. 
-
-> volumes:
->     - name: wac-config
->        configMap:
->          name: wac-config
->             - name: wac-config-cert
->        configMap:
->          name: wac-config-cert
->             - name: wac-config-auth   
-
+```
+ volumes:
+     - name: wac-config
+        configMap:
+          name: wac-config
+             - name: wac-config-cert
+        configMap:
+          name: wac-config-cert
+             - name: wac-config-auth   
+```
 
 
 # Integration with Sonata-NFV SP
