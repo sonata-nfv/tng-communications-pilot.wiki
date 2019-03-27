@@ -37,6 +37,10 @@ webphone-angular-bb8c4f59-ftpxp               1/1       Running   23         11d
 xmpp-7d64f79dcd-kdc2j                         1/1       Running   0          1d
 ```
 
+### How to download the Docker images from registry
+Images will be downloaded from Quobis registry, which has created a _**5gtango**_ whose credentials will be available for 5GTango autorized users.
+**NOTE:** It is not possible to use the registry from the SP as it is currently not possible to provision user/pass. So an internal registry is going to be used. 
+
 ### Web App service and Ingress Controller (VNF-RP)
 This service did not exist in the VNF approach as the web app was served by the VNF-RP. This CNF will execute an NGINX server and will contain the web files (namely HTML, JS and CSS files). The VNF-RP itself does not make sense in Kubernetes since its functionality is covered by the ingress controller. 
 
