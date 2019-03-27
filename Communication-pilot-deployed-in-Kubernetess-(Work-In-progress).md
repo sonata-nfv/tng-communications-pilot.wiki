@@ -6,7 +6,36 @@ The VNF-MS runs two services (the SFU and the Audiomixer) which requires to open
 
 # Current approach
 ## Deployment and services 
-Currently Quobis is including a single micro-service (container) per deployment which results in a container per Pod. We did this in order to be able to scale out on a per service basis.  
+Currently Quobis is including a single micro-service (container) per deployment which results in a container per Pod. We did this in order to be able to scale out on a per service basis. 
+
+Below you can find the current Pods we use to deploy the service. Each Pod is running a single service. In this case RabbitMQ and MongoDB are in the Kubernetes cluster, but in Production we use an external cluster for MongoDB.
+
+```
+quobis@quobis-UX330UAK:~$ kubectl -n quobis get pods
+NAME                                          READY     STATUS    RESTARTS   AGE
+dispatcher-7fdc8bddb9-z45tb                   1/1       Running   52         10d
+efs-provisioner-5594b4666f-kjxhc              1/1       Running   215        10d
+mongodb-577b47db78-f7vhn                      1/1       Running   23         10d
+qss-auth-http-54b8b6b7c4-9cfcx                1/1       Running   66         10d
+qss-calltransfer-basic-85c9b57dcf-cz6fb       1/1       Running   42         10d
+qss-invites-rooms-8645ccdd84-hrlgg            1/1       Running   40         10d
+qss-io-websockets-6d85d6649d-ldvmb            1/1       Running   10         2d
+qss-log-conference-8dfb7ccf6-rrbwf            1/1       Running   46         10d
+qss-meeting-basic-85c9c45fc5-qghc7            1/1       Running   43         10d
+qss-peer-jt-7dd4f48bf4-z5clz                  1/1       Running   36         10d
+qss-registry-authenticated-7db6ddf58d-rrnwn   1/1       Running   39         10d
+qss-resolver-wac-67cc8ffd85-9xkbh             1/1       Running   39         10d
+qss-rooms-basic-5f79f59bd5-mf659              1/1       Running   37         10d
+qss-trunk-asterisk-85c7b9bd66-5mwgb           1/1       Running   40         10d
+qss-watchdog-invites-55d58c555-6825c          1/1       Running   36         10d
+qss-watchdog-registry-7fd5786446-q9h8q        1/1       Running   41         10d
+rabbitmq-75856fdbd5-9lgdl                     1/1       Running   23         11d
+sippo-storage-69f7bd4749-4x2h4                1/1       Running   23         10d
+sippo-storage-69f7bd4749-xglxz                1/1       Running   23         10d
+wac-596947758b-bgdm8                          1/1       Running   2          2d
+webphone-angular-bb8c4f59-ftpxp               1/1       Running   23         11d
+xmpp-7d64f79dcd-kdc2j                         1/1       Running   0          1d
+```
 
 ### Web App service and Ingress Controller (VNF-RP)
 This service did not exist in the VNF approach as the web app was served by the VNF-RP. This CNF will execute an NGINX server and will contain the web files (namely HTML, JS and CSS files). The VNF-RP itself does not make sense in Kubernetes since its functionality is covered by the ingress controller. 
@@ -48,6 +77,8 @@ And then the volumes are defined.
           name: wac-config-cert
              - name: wac-config-auth   
 ```
+
+
 
 
 # Integration with Sonata-NFV SP
