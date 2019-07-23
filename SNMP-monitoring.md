@@ -64,3 +64,4 @@ In case of finding any issue with the corresponding OID, it is possible to use t
 snmptranslate -On NET-SNMP-EXTEND-MIB::nsExtendOutputFull.\"currentPacketLoss\"
 .1.3.6.1.4.1.8072.1.3.2.3.1.2.17.99.117.114.114.101.110.116.80.97.99.107.101.116.76.111.115.115
 ```
+
